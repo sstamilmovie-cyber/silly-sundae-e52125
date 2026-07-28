@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>සසිත | Premium Web Designer</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        /* ===== GLASS CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0 60px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 28px;
+            margin: 20px 0 40px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+            transition: 0.3s;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #f0e6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.25s ease;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.20);
+            border-color: rgba(255, 255, 255, 0.30);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #fff;
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== HEADER ===== */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(to right, #f9d976, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            margin-top: 12px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            text-align: center;
+            margin: 60px 0 30px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title span {
+            background: rgba(255, 255, 255, 0.10);
+            padding: 0 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== GLASS CARDS ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 32px;
+            padding: 32px 24px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.2),
+                box-shadow 0.4s ease,
+                border-color 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+            border-color: rgba(255, 255, 255, 0.40);
+        }
+
+        .glass-card .icon {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .glass-card .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f9d976;
+            margin: 10px 0 6px;
+            text-shadow: 0 2px 12px rgba(249, 217, 118, 0.25);
+        }
+
+        .glass-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .glass-card p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .glass-card .tag {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        /* ===== PORTFOLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.35s ease, box-shadow 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.30);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .portfolio-item .info {
+            padding: 20px 22px 24px;
+        }
+
+        .portfolio-item .info h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .portfolio-item .info p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .portfolio-item .info .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .portfolio-item .info .tech span {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 28px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.20);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .testimonial-card .stars {
+            color: #f9d976;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card blockquote {
+            font-style: italic;
+            font-size: 1rem;
+            opacity: 0.92;
+            line-height: 1.6;
+        }
+
+        .testimonial-card .author {
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-card .author small {
+            display: block;
+            font-weight: 400;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+
+        /* ===== CTA BOX ===== */
+        .cta-box {
+            margin: 70px 0 40px;
+            padding: 48px 36px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.4s ease;
+        }
+
+        .cta-box:hover {
+            transform: scale(1.005);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .cta-box p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 550px;
+            margin: 0 auto 28px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 44px;
+            background: #25D366;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 45px rgba(37, 211, 102, 0.50);
+        }
+
+        .cta-btn i {
+            font-size: 1.6rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer a:hover {
+            opacity: 1;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 18px;
+                border-radius: 40px;
+                margin: 12px 0 28px;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 16px 0 8px;
+                gap: 6px;
+                align-items: center;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 30px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 20px 10px 20px;
+            }
+
+            .card-grid,
+            .portfolio-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cta-box {
+                padding: 32px 20px;
+                border-radius: 32px;
+            }
+
+            .cta-btn {
+                padding: 14px 30px;
+                font-size: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .glass-card {
+                padding: 26px 18px;
+            }
+
+            .section-title {
+                margin: 40px 0 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 12px;
+            }
+
+            .navbar .logo {
+                font-size: 1.1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .glass-card .price {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ====== NAVBAR ====== -->
+        <nav class="navbar" id="navbar">
+            <div class="logo">🔥 සසිත <span>| Web Designer</span></div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#cta">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- ====== HERO ====== -->
+        <header class="hero" id="home">
+            <h1>
+                🔥 සසිත <span class="highlight">| Premium Web Designer</span><br />
+                <span style="font-size:0.7em; opacity:0.9;">24 Hours Delivery</span>
+            </h1>
+            <p>✨ ඔබේ Business එකට අපි හදමු <strong>Modern</strong> හා <strong>Professional</strong> Website එකක්</p>
+            <div class="badge">🚀 Sinhala &amp; English — 100% Custom Design</div>
+        </header>
+
+        <!-- ====== SERVICES ====== -->
+        <section id="services">
+            <h2 class="section-title"><span>💎 මගේ Services</span></h2>
+            <div class="card-grid">
+
+                <div class="glass-card">
+                    <span class="icon">🏢</span>
+                    <h3>Business Website</h3>
+                    <div class="price">රු. 8,000 <small>එක</small></div>
+                    <p>Full company site with contact, about, services &amp; more.</p>
+                    <span class="tag">⭐ Best Seller</span>
+                </div>
+
+                <div class="glass-card">
+                    <span class="icon">📄</span>
+                    <h3>Landing Page</h3>
+                    <div class="price">රු. 5,000 <small>එක</small></div>
+                    <p>High-converting single page for campaigns &amp; promos.</p>
+                    <span class="tag">🚀 Fast &amp; Furious</span>
+                </div>
+
+                <div class="glass-card">
+                    <span class="icon">🎨</span>
+                    <h3>Portfolio</h3>
+                    <div class="price">රු. 6,000 <small>එක</small></div>
+                    <p>Showcase your work with style — perfect for creatives.</p>
+                    <span class="tag">✨ Premium Look</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====== PORTFOLIO ====== -->
+        <section id="portfolio">
+            <h2 class="section-title"><span>🖼️ මගේ Demo Projects</span></h2>
+            <div class="portfolio-grid">
+
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center" alt="Business Dashboard" loading="lazy" />
+                    <div class="info">
+                        <h4>🏢 BizPro Dashboard</h4>
+                        <p>Modern business dashboard with analytics &amp; reporting.</p>
+                        <div class="tech"><span>React</span><span>Tailwind</span><span>Chart.js</span></div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&crop=center" alt="Landing Page" loading="lazy" />
+                    <div class="info">
+                        <h4>📈 Startup Launch</h4>
+                        <p>High-converting landing page for a SaaS product.</p>
+                        <div class="tech"><span>HTML/CSS</span><span>JS</span><span>Framer</span></div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=600&h=400&fit=crop&crop=center" alt="Portfolio" loading="lazy" />
+                    <div class="info">
+                        <h4>🎨 Creative Folio</h4>
+                        <p>Minimal &amp; elegant portfolio for a visual artist.</p>
+                        <div class="tech"><span>GSAP</span><span>Three.js</span><span>CSS</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====== TESTIMONIALS ====== -->
+        <section id="testimonials">
+            <h2 class="section-title"><span>⭐ Client Reviews</span></h2>
+            <div class="testimonial-grid">
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>“සසිත ගේ Design එක ඇත්තටම අපේ Business එකට නව ජීවයක් දුන්නා. 24 වෙලාවෙම Delivery — Super!”</blockquote>
+                    <div class="author">— Nuwan Perera <small>CEO, TechLanka</small></div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>“Landing Page එක ගැන මම ගොඩක් සතුටුයි. අපේ conversions 2x වුණා. සසිත තමයි හොඳම Web Designer.”</blockquote>
+                    <div class="author">— Chamali Fernando <small>Founder, GlowSkin</small></div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>“Portfolio එක හරිම Professional එකක්. Clients ගේ ප්‍රතිචාරය ගොඩක් හොඳයි. 100% recommend!”</blockquote>
+                    <div class="author">— Dinesh Rathnayake <small>Freelance Photographer</small></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====== CTA ====== -->
+        <section id="cta">
+            <div class="cta-box">
+                <h2>🔥 උඹේ Business එක Online කරමුද?</h2>
+                <p>
+                    අදම මට WhatsApp කරන්න. <strong>24 Hours</strong> ඇතුලත ඔබේ
+                    Professional Website එක Ready!
+                </p>
+                <a href="https://wa.me/94710823701" target="_blank" class="cta-btn">
+                    <span>💬</span> WhatsApp එකෙන් කතා කරමු
+                </a>
+                <div style="margin-top:20px; opacity:0.7; font-size:0.9rem;">
+                    📞 071 082 3701
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== FOOTER ====== -->
+        <footer class="footer">
+            <p>
+                © 2026 <a href="#home">🔥 සසිත | Premium Web Designer</a> —
+                Made with ❤️ in Sri Lanka
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navLinks.classList.toggle('open');
+        });
+
+        // Close nav on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Close nav on outside click
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('navbar');
+            if (!nav.contains(e.target) && navLinks.classList.contains('open')) {
+                navLinks.classList.remove('open');
+            }
+        });
+
+        // Smooth scroll for all anchor links (optional enhancement)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('🔥 සසිත | Premium Web Designer — 24 Hours Delivery');
+    </script>
+
+</body>
+</html>
